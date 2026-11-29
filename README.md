@@ -1,4 +1,4 @@
-# PolarEye — Winter Sidewalk Operations & Black-Ice Telemetry
+#  Winter Sidewalk Operations & Black-Ice Telemetry
 
 PolarEye turns public transit buses and trams in Riga into rolling winter-roadway probes. Co-/cross-polarised imaging (`0° / 90°`) paired with a non-contact IR surface thermometer distinguishes invisible black ice from wet asphalt and dry or gritted pavement, feeds an IR-calibrated 24-hour freeze-risk matrix, and drives an actionable crew dispatch dashboard.
 
