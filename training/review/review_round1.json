@@ -1,0 +1,1299 @@
+{
+ "manifest": "manifest.json",
+ "saved": "2026-11-26T21:22:52.989Z",
+ "review": {
+  "sko_skoltech_1418_left_003800": {
+   "masks": {
+    "1686_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1515_left_004800": {
+   "masks": {
+    "4768_0": "accept"
+   },
+   "note": "only part of the snowbank is marked"
+  },
+  "sko_skoltech_1418_left_014432": {
+   "masks": {
+    "3015_0": "accept",
+    "3015_1": "accept"
+   },
+   "note": "right side road snowbank not shown on teh inside of barrier"
+  },
+  "sko_skoltech_1239_right_001768": {
+   "masks": {
+    "221_0": "accept"
+   },
+   "note": "other side road snowbank not seen"
+  },
+  "sko_skoltech_1515_left_002744": {
+   "masks": {
+    "4511_0": "accept"
+   },
+   "note": "left side road snowbank not seen\n"
+  },
+  "sko_skoltech_1239_right_004368": {
+   "masks": {
+    "546_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1515_left_000528": {
+   "masks": {
+    "4234_0": "accept",
+    "4234_1": "accept",
+    "4234_2": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_014424": {
+   "masks": {
+    "3014_1": "accept",
+    "3014_0": "accept"
+   },
+   "note": "right side snowbank not marked"
+  },
+  "sko_skoltech_1515_left_004992": {
+   "masks": {
+    "4792_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1239_right_001328": {
+   "masks": {
+    "166_0": "accept"
+   },
+   "note": "left side snowbank not shown"
+  },
+  "sko_skoltech_1239_right_008544": {
+   "masks": {
+    "1068_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1515_left_003664": {
+   "masks": {
+    "4626_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_013680": {
+   "masks": {
+    "2921_0": "accept",
+    "2921_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1515_left_005016": {
+   "masks": {
+    "4795_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1239_right_001704": {
+   "masks": {
+    "213_0": "accept"
+   },
+   "note": "missing left side snow\n"
+  },
+  "sko_skoltech_1418_left_003448": {
+   "masks": {},
+   "note": "missing right side road snowbank"
+  },
+  "sko_skoltech_1418_left_008600": {
+   "masks": {},
+   "note": ""
+  },
+  "sko_skoltech_1418_left_002888": {
+   "masks": {},
+   "note": ""
+  },
+  "sko_skoltech_1515_left_001192": {
+   "masks": {
+    "4317_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_013104": {
+   "masks": {
+    "2849_0": "accept",
+    "2849_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_003496": {
+   "masks": {
+    "1648_0": "accept"
+   },
+   "note": "snowbanks missed"
+  },
+  "sko_skoltech_1515_left_004576": {
+   "masks": {
+    "4740_0": "accept"
+   },
+   "note": "snowanks missing"
+  },
+  "sko_skoltech_1239_right_009672": {
+   "masks": {
+    "1209_0": "accept",
+    "1209_1": "accept",
+    "1209_2": "flag",
+    "1209_3": "flag"
+   },
+   "note": "classified twice"
+  },
+  "sko_skoltech_1515_left_003728": {
+   "masks": {
+    "4634_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1239_right_009368": {
+   "masks": {
+    "1171_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1515_left_001528": {
+   "masks": {
+    "4359_0": "accept"
+   },
+   "note": "snowank otehr side missing"
+  },
+  "sko_skoltech_1418_left_013808": {
+   "masks": {
+    "2937_0": "accept"
+   },
+   "note": "missing snowank"
+  },
+  "sko_skoltech_1418_left_003264": {
+   "masks": {
+    "1619_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_014248": {
+   "masks": {
+    "2992_0": "accept",
+    "2992_1": "accept"
+   },
+   "note": "missing other side snow"
+  },
+  "sko_skoltech_1239_right_002856": {
+   "masks": {
+    "357_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1239_right_005120": {
+   "masks": {
+    "640_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_001368": {
+   "masks": {
+    "1382_0": "accept",
+    "1382_1": "accept",
+    "1382_2": "flag"
+   },
+   "note": "overlapping 3 markers on one snowank"
+  },
+  "sko_skoltech_1515_left_000520": {
+   "masks": {
+    "4233_0": "accept",
+    "4233_1": "accept"
+   },
+   "note": "missing right side snowbank"
+  },
+  "sko_skoltech_1239_right_001472": {
+   "masks": {
+    "184_0": "accept"
+   },
+   "note": "missing left side snowank"
+  },
+  "sko_skoltech_1418_left_008792": {
+   "masks": {
+    "2310_0": "accept",
+    "2310_1": "flag"
+   },
+   "note": "same snowank twice"
+  },
+  "sko_skoltech_1239_right_001080": {
+   "masks": {
+    "135_1": "accept",
+    "135_0": "accept"
+   },
+   "note": "tree breaks barrier , right side snowank missing"
+  },
+  "sko_skoltech_1239_right_001888": {
+   "masks": {
+    "236_0": "accept",
+    "236_1": "accept",
+    "236_2": "flag",
+    "236_3": "flag"
+   },
+   "note": "missing middle snowbank, dublicated"
+  },
+  "sko_skoltech_1418_left_020752": {
+   "masks": {
+    "3805_0": "accept",
+    "3805_1": "accept"
+   },
+   "note": "snow by barier missed"
+  },
+  "sko_skoltech_1239_right_003344": {
+   "masks": {},
+   "note": ""
+  },
+  "sko_skoltech_1239_right_001432": {
+   "masks": {
+    "179_0": "accept"
+   },
+   "note": "snow banks missing"
+  },
+  "sko_skoltech_1515_left_000160": {
+   "masks": {
+    "4188_1": "reject",
+    "4188_0": "accept"
+   },
+   "note": "snowbank missing, car tracks mistaken for fallen tree"
+  },
+  "sko_skoltech_1239_right_007552": {
+   "masks": {
+    "944_0": "reject",
+    "944_1": "accept"
+   },
+   "note": "tree marked as fallen tree"
+  },
+  "sko_skoltech_1418_left_012752": {
+   "masks": {
+    "2805_2": "reject",
+    "2805_0": "accept",
+    "2805_1": "accept"
+   },
+   "note": "tree calssified as fallentree "
+  },
+  "sko_skoltech_1515_left_000080": {
+   "masks": {
+    "4178_0": "accept",
+    "4178_1": "accept",
+    "4178_2": "reject"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_014704": {
+   "masks": {
+    "3049_0": "reject"
+   },
+   "note": "barrier misclassified"
+  },
+  "sko_skoltech_1515_left_004344": {
+   "masks": {
+    "4711_0": "accept",
+    "4711_1": "reject"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_012760": {
+   "masks": {
+    "2806_2": "reject",
+    "2806_1": "accept",
+    "2806_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1515_left_000296": {
+   "masks": {
+    "4205_2": "reject",
+    "4205_1": "accept",
+    "4205_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1239_right_001792": {
+   "masks": {
+    "224_0": "flag",
+    "224_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1515_left_000288": {
+   "masks": {
+    "4204_2": "reject",
+    "4204_1": "accept",
+    "4204_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1239_right_007536": {
+   "masks": {
+    "942_0": "reject",
+    "942_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1515_left_000280": {
+   "masks": {
+    "4203_0": "accept",
+    "4203_1": "accept",
+    "4203_2": "accept",
+    "4203_3": "reject"
+   },
+   "note": "double clasiffied"
+  },
+  "sko_skoltech_1239_right_001840": {
+   "masks": {
+    "230_0": "reject",
+    "230_1": "accept",
+    "230_2": "accept",
+    "230_3": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1515_left_004496": {
+   "masks": {
+    "4730_1": "reject",
+    "4730_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_014696": {
+   "masks": {
+    "3048_0": "reject"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_009920": {
+   "masks": {
+    "2451_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_013520": {
+   "masks": {
+    "2901_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_014712": {
+   "masks": {
+    "3050_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_013224": {
+   "masks": {
+    "2864_0": "accept",
+    "2864_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_005552": {
+   "masks": {
+    "1905_0": "reject",
+    "1905_1": "accept"
+   },
+   "note": "sidewalk miscassified"
+  },
+  "sko_skoltech_1418_left_016984": {
+   "masks": {
+    "3334_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_012680": {
+   "masks": {
+    "2796_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_014088": {
+   "masks": {
+    "2972_0": "accept",
+    "2972_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_009408": {
+   "masks": {
+    "2387_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_019616": {
+   "masks": {
+    "3663_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_013656": {
+   "masks": {
+    "2918_0": "accept",
+    "2918_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_021472": {
+   "masks": {
+    "3895_0": "accept",
+    "3895_1": "accept",
+    "3895_2": "accept",
+    "3895_3": "accept",
+    "3895_4": "flag"
+   },
+   "note": "classified twice"
+  },
+  "sko_skoltech_1418_left_019208": {
+   "masks": {
+    "3612_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1239_right_003520": {
+   "masks": {
+    "440_0": "reject"
+   },
+   "note": "car misclassified"
+  },
+  "sko_skoltech_1418_left_001080": {
+   "masks": {
+    "1346_0": "reject",
+    "1346_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_005592": {
+   "masks": {
+    "1910_0": "reject",
+    "1910_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_009760": {
+   "masks": {
+    "2431_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1515_left_000312": {
+   "masks": {
+    "4207_0": "accept",
+    "4207_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_019608": {
+   "masks": {
+    "3662_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_021160": {
+   "masks": {
+    "3856_0": "accept",
+    "3856_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_013080": {
+   "masks": {
+    "2846_0": "accept",
+    "2846_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_003512": {
+   "masks": {
+    "1650_0": "accept",
+    "1650_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1239_right_004128": {
+   "masks": {
+    "516_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_016624": {
+   "masks": {
+    "3289_0": "accept",
+    "3289_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1515_left_000112": {
+   "masks": {
+    "4182_0": "accept",
+    "4182_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_003720": {
+   "masks": {
+    "1676_0": "accept",
+    "1676_1": "reject"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1239_right_007840": {
+   "masks": {
+    "980_0": "accept",
+    "980_1": "accept",
+    "980_2": "accept"
+   },
+   "note": "missing rest of the barrier"
+  },
+  "sko_skoltech_1418_left_013864": {
+   "masks": {
+    "2944_0": "accept",
+    "2944_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_012784": {
+   "masks": {
+    "2809_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_020080": {
+   "masks": {
+    "3721_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_016744": {
+   "masks": {
+    "3304_0": "accept",
+    "3304_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_010064": {
+   "masks": {
+    "2469_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_016672": {
+   "masks": {
+    "3295_0": "flag"
+   },
+   "note": "missing parts of the barrier"
+  },
+  "sko_skoltech_1418_left_013016": {
+   "masks": {
+    "2838_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_021600": {
+   "masks": {
+    "3911_0": "accept"
+   },
+   "note": "missing snowanks"
+  },
+  "sko_skoltech_1239_right_006864": {
+   "masks": {
+    "858_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1239_right_007528": {
+   "masks": {
+    "941_0": "accept",
+    "941_1": "flag"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_014104": {
+   "masks": {
+    "2974_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1239_right_002416": {
+   "masks": {
+    "302_0": "accept",
+    "302_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_001488": {
+   "masks": {
+    "1397_0": "flag",
+    "1397_1": "accept",
+    "1397_2": "flag"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_007280": {
+   "masks": {
+    "2121_0": "accept"
+   },
+   "note": "missing snowanks "
+  },
+  "sko_skoltech_1239_right_001680": {
+   "masks": {
+    "210_0": "accept",
+    "210_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1515_left_002728": {
+   "masks": {
+    "4509_0": "accept"
+   },
+   "note": "missing snowbanks"
+  },
+  "sko_skoltech_1418_left_006352": {
+   "masks": {
+    "2005_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_007632": {
+   "masks": {
+    "2165_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_008816": {
+   "masks": {
+    "2313_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1239_right_002968": {
+   "masks": {
+    "371_0": "accept",
+    "371_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_009048": {
+   "masks": {
+    "2342_0": "accept",
+    "2342_1": "flag"
+   },
+   "note": "classified tweice"
+  },
+  "sko_skoltech_1418_left_019784": {
+   "masks": {
+    "3684_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_012824": {
+   "masks": {
+    "2814_0": "accept",
+    "2814_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_013608": {
+   "masks": {
+    "2912_0": "accept",
+    "2912_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1515_left_000816": {
+   "masks": {
+    "4270_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_009744": {
+   "masks": {
+    "2429_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1515_left_000488": {
+   "masks": {
+    "4229_0": "accept",
+    "4229_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_020152": {
+   "masks": {
+    "3730_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1515_left_001216": {
+   "masks": {
+    "4320_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_015184": {
+   "masks": {
+    "3109_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1515_left_002480": {
+   "masks": {
+    "4478_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1515_left_000248": {
+   "masks": {
+    "4199_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_007808": {
+   "masks": {
+    "2187_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_005096": {
+   "masks": {
+    "1848_0": "accept",
+    "1848_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_016760": {
+   "masks": {
+    "3306_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1239_right_004392": {
+   "masks": {
+    "549_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_005448": {
+   "masks": {
+    "1892_0": "reject"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_008832": {
+   "masks": {
+    "2315_0": "accept",
+    "2315_1": "accept"
+   },
+   "note": "classified twice snowank"
+  },
+  "sko_skoltech_1515_left_005064": {
+   "masks": {
+    "4801_0": "flag"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1515_left_003160": {
+   "masks": {
+    "4563_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1515_left_002072": {
+   "masks": {
+    "4427_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1239_right_000336": {
+   "masks": {
+    "42_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1239_right_000288": {
+   "masks": {
+    "36_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_011704": {
+   "masks": {
+    "2674_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1239_right_000096": {
+   "masks": {
+    "12_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1239_right_003288": {
+   "masks": {
+    "411_1": "accept",
+    "411_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1515_left_001376": {
+   "masks": {
+    "4340_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_005104": {
+   "masks": {
+    "1849_0": "accept",
+    "1849_1": "accept",
+    "1849_2": "reject"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_002968": {
+   "masks": {
+    "1582_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1239_right_002616": {
+   "masks": {
+    "327_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_017072": {
+   "masks": {
+    "3345_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1515_left_002736": {
+   "masks": {
+    "4510_0": "accept",
+    "4510_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1515_left_000368": {
+   "masks": {
+    "4214_0": "accept",
+    "4214_1": "accept",
+    "4214_2": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1515_left_002936": {
+   "masks": {
+    "4535_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1515_left_005176": {
+   "masks": {
+    "4815_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_008328": {
+   "masks": {
+    "2252_0": "accept",
+    "2252_1": "accept"
+   },
+   "note": "barrier twice selected"
+  },
+  "sko_skoltech_1418_left_006864": {
+   "masks": {
+    "2069_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1239_right_008632": {
+   "masks": {
+    "1079_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_005816": {
+   "masks": {
+    "1938_0": "accept",
+    "1938_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_006536": {
+   "masks": {
+    "2028_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1239_right_004752": {
+   "masks": {
+    "594_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1515_left_002992": {
+   "masks": {
+    "4542_0": "accept",
+    "4542_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1239_right_007832": {
+   "masks": {
+    "979_0": "accept",
+    "979_1": "accept",
+    "979_2": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_007920": {
+   "masks": {
+    "2201_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1515_left_001040": {
+   "masks": {
+    "4298_0": "accept",
+    "4298_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_020952": {
+   "masks": {
+    "3830_0": "accept",
+    "3830_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_013976": {
+   "masks": {
+    "2958_0": "accept",
+    "2958_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_010496": {
+   "masks": {
+    "2523_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_011040": {
+   "masks": {
+    "2591_0": "accept",
+    "2591_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_003688": {
+   "masks": {
+    "1672_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1239_right_007624": {
+   "masks": {
+    "953_0": "accept",
+    "953_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_009504": {
+   "masks": {
+    "2399_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_023544": {
+   "masks": {
+    "4154_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_013328": {
+   "masks": {
+    "2877_0": "accept"
+   },
+   "note": "missing barrier and snowbanks"
+  },
+  "sko_skoltech_1418_left_001048": {
+   "masks": {
+    "1342_0": "reject"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1515_left_003840": {
+   "masks": {
+    "4648_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1239_right_001672": {
+   "masks": {
+    "209_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1515_left_000360": {
+   "masks": {
+    "4213_0": "accept",
+    "4213_1": "accept",
+    "4213_2": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_011728": {
+   "masks": {
+    "2677_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_007872": {
+   "masks": {
+    "2195_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_012032": {
+   "masks": {
+    "2715_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_008672": {
+   "masks": {
+    "2295_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_005472": {
+   "masks": {
+    "1895_0": "reject",
+    "1895_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_002448": {
+   "masks": {
+    "1517_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_001088": {
+   "masks": {
+    "1347_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_010696": {
+   "masks": {
+    "2548_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_000128": {
+   "masks": {
+    "1227_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_015976": {
+   "masks": {
+    "3208_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1515_left_001008": {
+   "masks": {
+    "4294_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_007656": {
+   "masks": {
+    "2168_0": "accept",
+    "2168_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1239_right_001304": {
+   "masks": {
+    "163_0": "accept",
+    "163_1": "accept",
+    "163_2": "accept"
+   },
+   "note": "snowbanks marked twice"
+  },
+  "sko_skoltech_1418_left_014072": {
+   "masks": {
+    "2970_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_000784": {
+   "masks": {
+    "1309_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1515_left_001320": {
+   "masks": {},
+   "note": "missing snowbanks"
+  },
+  "sko_skoltech_1418_left_008680": {
+   "masks": {},
+   "note": ""
+  },
+  "sko_skoltech_1239_right_007304": {
+   "masks": {
+    "913_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_016688": {
+   "masks": {
+    "3297_0": "accept",
+    "3297_1": "reject"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1515_left_002448": {
+   "masks": {
+    "4474_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_003712": {
+   "masks": {
+    "1675_1": "reject",
+    "1675_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_014112": {
+   "masks": {
+    "2975_0": "accept",
+    "2975_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_013912": {
+   "masks": {
+    "2950_0": "accept",
+    "2950_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_013088": {
+   "masks": {
+    "2847_0": "accept",
+    "2847_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_012400": {
+   "masks": {
+    "2761_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1239_right_007616": {
+   "masks": {
+    "952_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_001768": {
+   "masks": {
+    "1432_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_020680": {
+   "masks": {
+    "3796_0": "accept",
+    "3796_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1515_left_003232": {
+   "masks": {
+    "4572_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1239_right_000832": {
+   "masks": {
+    "104_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1239_right_008712": {
+   "masks": {
+    "1089_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_016496": {
+   "masks": {
+    "3273_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1239_right_007784": {
+   "masks": {
+    "973_0": "accept",
+    "973_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_009928": {
+   "masks": {
+    "2452_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1418_left_007760": {
+   "masks": {
+    "2181_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1515_left_001296": {
+   "masks": {
+    "4330_0": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1239_right_002392": {
+   "masks": {
+    "299_0": "accept",
+    "299_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1515_left_000064": {
+   "masks": {
+    "4176_0": "accept",
+    "4176_1": "accept"
+   },
+   "note": ""
+  },
+  "sko_skoltech_1239_right_001728": {
+   "masks": {
+    "216_0": "accept"
+   },
+   "note": "right side snow"
+  },
+  "sko_skoltech_1239_right_009576": {
+   "masks": {
+    "1197_0": "accept"
+   },
+   "note": ""
+  }
+ }
+}

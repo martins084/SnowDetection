@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PolarEye — Winter Road &amp; Sidewalk Operations</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/styles.css?v=7">
+  <link rel="stylesheet" href="/vision.css?v=10">
+</head>
+<body>
+  <div class="shell" id="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/>
+            <circle cx="12" cy="12" r="2.8" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">PolarEye</span>
+        <span class="city-pill mono" id="topbarWxChip" data-tip="Live Riga meteorological stations">Riga</span>
+      </div>
+
+      <nav class="seg" aria-label="Workspace">
+        <button type="button" class="seg-btn active" data-view="ops" aria-pressed="true">Live Map</button>
+        <button type="button" class="seg-btn" data-view="vision" aria-pressed="false">AI Proof</button>
+      </nav>
+
+      <div class="toolbar">
+        <div class="toolbar-ctx" id="opsToolbarGroup">
+          <button type="button" class="pill-btn ice-alert-pill hidden desktop-tool" id="iceAlertPill" aria-pressed="false" data-tip="Confirmed black ice zones (DoLP >= 0.25 and IR <= -0.5 C) — click to filter"></button>
+          <span class="status-pill" id="statusPill" data-tip="Live telemetry polls every 2.5 s">
+            <span class="live-dot" id="liveDot"></span>
+            <span id="statusText">Live</span>
+          </span>
+          <button type="button" class="pill-btn desktop-tool" id="filterBtn" aria-expanded="false" data-tip="Filter map and dispatch queue">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h18M6 12h12M10 18h4"/></svg>
+            <span id="filterLabel">Filter</span>
+          </button>
+          <button type="button" class="pill-btn desktop-tool hidden" id="demoBtn" aria-expanded="false" data-tip="Simulation controls">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <span>Demo</span>
+          </button>
+        </div>
+
+        <div class="toolbar-ctx hidden" id="visToolbarGroup">
+          <div class="seg" id="proofModeSeg" role="group" aria-label="Proof display mode">
+            <button type="button" class="seg-btn active" data-proof-mode="ai" aria-pressed="true">AI Overlay</button>
+            <button type="button" class="seg-btn" data-proof-mode="raw" aria-pressed="false">Original</button>
+          </div>
+        </div>
+
+        <button type="button" class="pill-btn desktop-tool" id="themeBtn" data-tip="Toggle light / dark theme">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <span id="themeLabel">Dark</span>
+        </button>
+        <button type="button" class="pill-btn menu-btn" id="menuBtn" aria-expanded="false">Menu</button>
+
+        <div class="popover hidden" id="filterPop" role="dialog" aria-label="Filters">
+          <div class="pop-title"><span>Surface filter</span><button type="button" class="chip-btn" id="filterReset">Reset</button></div>
+          <div class="chip-wrap" id="surfChips"></div>
+          <div class="pop-title"><span>Dispatch status</span></div>
+          <div class="chip-wrap" id="statusChips"></div>
+        </div>
+
+        <div class="popover hidden" id="demoPop" role="dialog" aria-label="Simulation controls">
+          <div class="pop-title"><span>Telemetry mode</span><span class="mono" id="simClock">0s</span></div>
+          <div class="chip-wrap" id="simModeChips"></div>
+          <div class="pop-actions">
+            <button type="button" class="btn" id="simToggle">Pause</button>
+            <button type="button" class="btn" id="simInjectHotspots">Inject ice</button>
+            <button type="button" class="btn" id="simGrit">Grit next ice</button>
+            <button type="button" class="btn" id="simRefreeze">Trigger refreeze</button>
+          </div>
+          <div class="pop-title"><span>Sim speed</span><button type="button" class="chip-btn" id="simReset">Reset</button></div>
+          <div class="chip-wrap" id="speedChips"></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-menu hidden" id="mobileMenu" role="dialog" aria-label="Navigation menu"></div>
+    <div class="error-banner hidden" id="errorBanner">
+      <span id="errorText">Connection interrupted. Showing last cached telemetry.</span>
+      <button type="button" class="btn" id="retryBtn">Retry</button>
+    </div>
+
+    <!-- VIEW 1: LIVE MAP & DISPATCH -->
+    <main id="viewOps">
+      <div class="ops-hero">
+        <section class="card map-card" aria-label="Riga live hazard map">
+          <div class="map-stage" id="mapStage">
+            <div id="leafletMap"></div>
+            <svg class="svg-map hidden" id="svgMap" viewBox="0 0 920 580" role="img" aria-label="Riga central transit map"></svg>
+
+            <div class="map-float-tr">
+              <button type="button" class="pill-btn sm-pill layers-trigger" id="layersBtn" aria-expanded="false" data-tip="Map view &amp; layers">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>
+                <span>Layers</span>
+              </button>
+              <div class="popover layers-pop hidden" id="layersPop" role="dialog" aria-label="Map view and layers">
+                <div class="pop-title"><span>Map view</span></div>
+                <div class="pop-actions-3">
+                  <button type="button" class="chip-btn" id="mapFitBtn">Centre</button>
+                  <button type="button" class="chip-btn" id="mapRegionBtn">Riga region</button>
+                  <button type="button" class="chip-btn" id="mapModeBtn">Schematic</button>
+                </div>
+                <div class="pop-title"><span>Overlays</span></div>
+                <div class="layer-checks">
+                  <label><input type="checkbox" id="chkBus" checked> Bus lines</label>
+                  <label><input type="checkbox" id="chkTram" checked> Tram lines</label>
+                  <label><input type="checkbox" id="chkLive" checked> Hazard pins</label>
+                  <label><input type="checkbox" id="chkFleet" checked> Fleet dots</label>
+                  <label data-tip="Live Rīgas Satiksme vehicles across Riga"><input type="checkbox" id="chkAllFleet"> All Riga <span class="tnum muted" id="allFleetN"></span></label>
+                  <label><input type="checkbox" id="chkRisk"> Street risk</label>
+                  <label data-tip="SIA Hagberg municipal sidewalk cleaning feed"><input type="checkbox" id="chkSidewalks" checked> Sidewalks <span class="tnum muted" id="sidewalkN"></span></label>
+                  <a class="hagberg-link" id="layersHagbergLink" href="https://hagberg.pgis.lv/#/lv/dashboard" target="_blank" rel="noopener noreferrer" data-tip="Open official SIA Hagberg Riga sidewalk GIS portal">Hagberg GIS &#8599;</a>
+                </div>
+                <div class="pop-title"><span>Corridor routes</span></div>
+                <div class="route-pills" id="routePills"></div>
+              </div>
+            </div>
+
+            <section class="evidence-card hidden" id="evidenceCard" role="dialog" aria-label="Sensor verification">
+              <div class="ev-head">
+                <div style="min-width:0">
+                  <div class="ev-title" id="evTitle">—</div>
+                  <div class="ev-sub" id="evSub"></div>
+                </div>
+                <button type="button" class="ev-close" id="evClose" aria-label="Close popup">&times;</button>
+              </div>
+              <div class="ev-media">
+                <img id="evImg" class="ev-img" alt="RGB and polarisation DoLP frame">
+              </div>
+              <div class="ev-metrics">
+                <div class="ev-stat" id="evDolpStat" data-tip="850 nm active linear-pol DoLP gloss &amp; thermal rule"><span class="ev-k">DoLP</span><b class="mono ev-v" id="evDolp">—</b></div>
+                <div class="ev-stat"><span class="ev-k">IR surface</span><b class="mono ev-v" id="evTemp">—</b></div>
+                <div class="ev-stat"><span class="ev-k">Unit</span><b class="mono ev-v" id="evVeh">—</b></div>
+              </div>
+              <div class="ev-contractor hidden" id="evContractor"></div>
+              <div class="ev-actions" id="evActions">
+                <select class="select-input" id="evCrewSelect" aria-label="Assign crew"></select>
+                <div class="ev-btn-row">
+                  <button type="button" class="btn btn-primary" id="evDispatchBtn">Dispatch</button>
+                  <button type="button" class="btn btn-ok" id="evGritBtn">Treated</button>
+                  <button type="button" class="btn" id="evSnoozeBtn">Snooze</button>
+                </div>
+              </div>
+            </section>
+
+            <div class="map-float-bottom">
+              <div class="legend-bar" id="mapLegend"></div>
+              <div class="scrubber" data-tip="Slide to preview 24h street freeze-risk layer">
+                <span style="white-space:nowrap">Risk <b id="scrubLabel" class="tnum" style="color:var(--ink)">Now</b></span>
+                <input type="range" id="hourScrub" min="0" max="23" value="0" aria-label="Forecast hour">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="card rail-card" aria-label="Crew dispatch queue">
+          <div class="rail-head">
+            <div class="seg" role="tablist">
+              <button type="button" class="seg-btn active" data-rail="queue" role="tab" aria-selected="true">Queue <span id="tabQueueN" class="tnum">0</span></button>
+              <button type="button" class="seg-btn" data-rail="cleared" role="tab" aria-selected="false">Cleared <span id="tabClearN" class="tnum">0</span></button>
+              <button type="button" class="seg-btn" data-rail="fleet" role="tab" aria-selected="false">Fleet <span id="tabFleetN" class="tnum">0</span></button>
+            </div>
+            <span class="card-meta tnum" id="railMeta">—</span>
+          </div>
+          <div class="rail-body" id="railBody"></div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- VIEW 2: AI PROOF GALLERY -->
+    <main id="viewVision" class="hidden" aria-label="AI model visual proof"></main>
+  </div>
+
+  <div id="tip" role="tooltip"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/app.js?v=9"></script>
+  <script src="/vision.js?v=11"></script>
+</body>
+</html>

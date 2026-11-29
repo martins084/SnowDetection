@@ -1,0 +1,98 @@
+[
+  {
+    "id": "s1",
+    "name": "Brīvības piemineklis",
+    "lat": 56.95192,
+    "lon": 24.113664,
+    "kind": "bus_stop",
+    "foot_traffic": 1.0,
+    "incidents": 4
+  },
+  {
+    "id": "s2",
+    "name": "Centrālā stacija — Origo",
+    "lat": 56.947391,
+    "lon": 24.119384,
+    "kind": "bus_stop",
+    "foot_traffic": 1.0,
+    "incidents": 5
+  },
+  {
+    "id": "s3",
+    "name": "13. janvāra iela — Stockmann",
+    "lat": 56.945693,
+    "lon": 24.113909,
+    "kind": "crossing",
+    "foot_traffic": 0.95,
+    "incidents": 3
+  },
+  {
+    "id": "s4",
+    "name": "Akmens tilts — Vecrīga",
+    "lat": 56.945654,
+    "lon": 24.105251,
+    "kind": "bridge",
+    "slope": true,
+    "foot_traffic": 0.75,
+    "incidents": 6
+  },
+  {
+    "id": "s5",
+    "name": "Vanšu tilts — Kronvalda bulv.",
+    "lat": 56.954783,
+    "lon": 24.098888,
+    "kind": "bridge",
+    "slope": true,
+    "shaded": true,
+    "foot_traffic": 0.65,
+    "incidents": 5
+  },
+  {
+    "id": "s6",
+    "name": "K. Valdemāra — Elizabetes",
+    "lat": 56.956841,
+    "lon": 24.111252,
+    "kind": "crossing",
+    "shaded": true,
+    "foot_traffic": 0.85,
+    "incidents": 3
+  },
+  {
+    "id": "s7",
+    "name": "Brīvības — Matīsa",
+    "lat": 56.959806,
+    "lon": 24.129194,
+    "kind": "bus_stop",
+    "foot_traffic": 0.8,
+    "incidents": 2
+  },
+  {
+    "id": "s8",
+    "name": "K. Barona — Ģertrūdes",
+    "lat": 56.95442,
+    "lon": 24.125847,
+    "kind": "school_route",
+    "shaded": true,
+    "foot_traffic": 0.85,
+    "incidents": 4
+  },
+  {
+    "id": "s9",
+    "name": "Raiņa bulvāris — LU",
+    "lat": 56.950685,
+    "lon": 24.116397,
+    "kind": "school_route",
+    "foot_traffic": 0.9,
+    "incidents": 2
+  },
+  {
+    "id": "s10",
+    "name": "Esplanāde — Kalpaka bulv.",
+    "lat": 56.955317,
+    "lon": 24.116029,
+    "kind": "sidewalk",
+    "shaded": true,
+    "foot_traffic": 0.6,
+    "incidents": 2
+  }
+]

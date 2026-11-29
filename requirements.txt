@@ -1,0 +1,17 @@
+numpy>=1.24
+opencv-python>=4.8
+# Vision AI tab (polareye/vision_engine.py) - the dashboard server imports it at startup.
+# Install the CUDA build of torch FIRST, otherwise pip (or ultralytics' auto-update) pulls the CPU-only wheel:
+#   pip install torch==2.11.0+cu128 torchvision==0.26.0+cu128 --index-url https://download.pytorch.org/whl/cu128
+torch>=2.2
+torchvision
+transformers>=4.45
+pillow>=10
+# Trained PolarEye models (optional; see models/README.md).
+# The [cuda,cudnn] extra ships the CUDA 13 runtime that onnxruntime-gpu 1.2x+ needs (torch cu128 only has CUDA 12):
+onnxruntime-gpu[cuda,cudnn]>=1.18   # or onnxruntime on CPU-only machines
+ultralytics>=8.3
+# Raspberry Pi only:
+# picamera2
+# smbus2
+# pyserial

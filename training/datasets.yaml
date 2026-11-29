@@ -1,0 +1,104 @@
+# PolarEye Vision v2 dataset registry (audited 2026-11-26 on Colab).
+# license_class: permissive | research | unknown  (research-only data is allowed for the
+# hackathon demo; a pilot model must be retrained with permissive + own data only).
+# role: surface_cls | hazard_det | hazard_seg | ground_seg | pseudo_label_pool | eval | excluded
+
+datasets:
+  rscd_1m:
+    source: kaggle://cristvollerei/rscd-dataset-1million
+    role: surface_cls
+    license_class: research
+    images: 1028301            # 240x360 close-up road patches, vehicle camera
+    layout: "RSCD dataset-1million/{train/<27 class dirs>, vali_20k (flat), test_50k (flat)}"
+    classes: friction{dry,wet,water,fresh_snow,melted_snow,ice} x material{asphalt,concrete,gravel,mud} x unevenness{smooth,slight,severe}
+    notes: snow/ice classes have no material/unevenness; water_*_severe and wet_*_severe are rare (2-6k)
+  rscd_10:
+    source: kaggle://zhiyuanpiao/rscd-10
+    role: surface_cls (held-out check only; same source as rscd_1m)
+    images: 52000              # 224x224, train 10x5000, val 10x200
+    classes: {0: dry_asphalt_smooth, 1: dry_concrete_smooth, 2: dry_gravel, 3: dry_mud, 4: fresh_snow, 5: ice, 6: melted_snow, 7: water_asphalt_smooth, 8: wet_asphalt_smooth, 9: wet_concrete_smooth}
+  snow_covered_roads:
+    source: github://modraa-pixels/Snow-Covered-Roads-Dataset
+    role: surface_cls (scene-level snow state) + pseudo_label_pool
+    license_class: unknown
+    images: 42400              # Montreal traffic cameras, 704x480, day/night
+    classes: {clear: 15703, light: 3489, medium: 11696, plowed: 2773}  # train counts
+  winter_road_yolo:
+    source: kaggle://jameswanjiku/winter-road-condition-detection-yolo-format
+    role: hazard_seg (small)
+    license_class: unknown
+    images: 503                # 640x640, YOLO polygons
+    classes: {0: snow-covered-road, 1: dry, 2: pc, 3: snow}   # class 0 has no instances; "pc" unclear
+  rdd2022:
+    source: kaggle://aliabdelmenam/rdd-2022     # single zip; HF mirror rate-limits per file
+    role: hazard_det
+    license: CC BY-SA 4.0
+    license_class: permissive
+    images: 38385              # China_Drone, China_MotorBike, Czech, India, Japan, Norway, United_States
+    layout: RDD_SPLIT/{train,val,test}/{images,labels}  (YOLO boxes)
+    classes: 5 ids (0:26016 1:11830 2:10617 3:10705 4:6544) — expected D00 long. crack, D10 transverse, D20 alligator, D40 pothole, + 1 extra; verify with a contact sheet before mapping
+  pothole_seg:
+    source: hf://keremberke/pothole-segmentation   # Roboflow "Dataset_90"
+    role: hazard_seg
+    license: CC BY 4.0
+    license_class: permissive
+    notes: shipped as data/{train,valid,test}.zip — must be unzipped
+  obstacles_road:
+    source: hf://Dderedor/obstacles_on_the_road
+    role: hazard_det
+    license: MIT
+    license_class: permissive
+    images: 2894
+    classes: {0: animal 1113, 1: open_manhole 154, 2: waste_container 1112, 3: pothole 469, 4: bump 479, 5: fence 368, 6: hole 419, 7: pole 361}
+    use: open_manhole, pothole, hole, animal; waste_container as obstruction only when on walkway (pseudo-check)
+  roadanomaly21:
+    source: hf://kumuji/roadanomaly21_roadobstacle21
+    role: eval (obstacle-on-road masks, includes snowstorm sequences)
+    license_class: research
+    images: 110 anomaly + 442 obstacle (.webp)
+  skoltech_winter:
+    source: kaggle://watchman/skoltech-winter-roads-dataset
+    role: pseudo_label_pool
+    license_class: research
+    images: 38647              # 2448x2048 Moscow winter dashcam sequences (3 drives)
+    notes: annotations are TRAFFIC-SIGN boxes (class codes like 5.20), not road masks.
+           Use as unlabeled winter street imagery for snowbank/slush/ice pseudo-labels.
+  black_ice_hsi:
+    source: github://cv-chaitali/Black-Ice-Classification-with-Hyperspectral-Imaging-and-Deep-Learning
+    role: excluded
+    notes: repo contains code only, no image data
+  roadscene:
+    source: github://jiayi-ma/RoadScene
+    role: excluded
+    notes: unlabeled IR/visible pairs, kept for future IR fusion (not re-downloaded)
+  gloseto_driving_style:
+    source: kaggle://gloseto/traffic-driving-style-road-surface-condition
+    role: excluded
+    notes: tabular OBD data, no images
+  sidewalk_semantic:
+    source: hf://segments/sidewalk-semantic
+    role: ground_seg (pedestrian viewpoint)
+    license_class: research
+    notes: gated on HF — user must accept terms to use
+  # ---- Roboflow Universe (downloaded 2026-11-26 via training/colab/12_roboflow.py;
+  #      full class lists + licenses in Drive polareye/audit/roboflow_meta.json) ----
+  rf_snow_pile_classification3:   {role: hazard_det, classes: [Snow-pile], note: "only real snowbank labels found anywhere"}
+  rf_fallen_tree_segmentation:    {role: hazard_seg, classes: [fallen tree variants]}
+  rf_fallen_trees_baidu600:       {role: hazard_det, classes: [fallen-tree]}
+  rf_road_hazards_o4z7s:          {role: hazard_det, classes: [objects, debris, construction, pothole]}
+  rf_unusal_road_obstacles:       {role: hazard_det, classes: [debris]}
+  rf_road_obstacle_detection:     {role: hazard_det, classes: [fallen car/tree, rocks, debris, construction, stopped vehicles]}
+  rf_neevd:                       {role: hazard_det, classes: [vehicles, accident, debris, tree, ...], note: "use debris/tree only"}
+  rf_labeling_kwangju:            {role: surface_seg, classes: [slush, snow, humid, wet, dry]}
+  rf_labeling_0dmm1:              {role: surface_seg, classes: [slush, snow, wet, humid, dry], images: 2492}
+  rf_seg_1mixm:                   {role: surface_seg, classes: [dry, wet, humid, snow, slush, objects], images: 2500}
+  rf_roads_q0nh0:                 {role: surface_cls_scene, classes: [Dry, Wet, Ice, Slush, Snow], images: 21484}
+  rf_roads_0oaql:                 {role: surface_cls_scene, classes: [Dry, Wet, Ice, Slush, Snow]}
+  rf_adverse_conditions:          {role: surface_cls_scene, classes: [Clear, Wet, Slush, Snow, RNV]}
+  # not downloadable (no exported version / error): snowcity/snow-pile, nikitas snow, fallen_trees_trunk,
+  # rugved road-hazard-detection, aa-vrqxv/city_problems
+  acdc:
+    source: https://acdc.vision.ee.ethz.ch (registration required)
+    role: ground_seg
+    license_class: research
+    notes: snow/night/fog/rain with Cityscapes-class masks — the only real labelled source for ground seg in snow

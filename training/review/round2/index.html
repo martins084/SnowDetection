@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PolarEye label review</title>
+<style>
+  :root { color-scheme: dark; --bg:#111418; --panel:#1b2027; --line:#2c333d; --fg:#e6e9ee; --mute:#8d97a5;
+          --ok:#22c55e; --bad:#ef4444; --flag:#f59e0b; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.4 system-ui, sans-serif; background:var(--bg); color:var(--fg);
+         display:grid; grid-template-columns: 1fr 340px; height:100vh; }
+  #stage { position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+  #stage img, #stage svg { position:absolute; max-width:100%; max-height:100%; }
+  aside { background:var(--panel); border-left:1px solid var(--line); display:flex; flex-direction:column; }
+  header { padding:12px 14px; border-bottom:1px solid var(--line); }
+  header h1 { font-size:15px; margin:0 0 6px; }
+  .mute { color:var(--mute); font-size:12px; }
+  #list { flex:1; overflow:auto; padding:8px; }
+  .item { border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:6px; cursor:pointer; }
+  .item.sel { outline:2px solid #60a5fa; }
+  .item .row { display:flex; justify-content:space-between; gap:8px; }
+  .item[data-v=accept] { border-color:var(--ok); }
+  .item[data-v=reject] { border-color:var(--bad); opacity:.6; }
+  .item[data-v=flag] { border-color:var(--flag); }
+  .btns { display:flex; gap:4px; margin-top:6px; }
+  button { background:#262d36; color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:4px 8px; cursor:pointer; }
+  button:hover { border-color:#60a5fa; }
+  footer { padding:10px 14px; border-top:1px solid var(--line); display:flex; gap:6px; flex-wrap:wrap; }
+  #drop { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:#000c; font-size:18px; }
+  #drop.hidden { display:none; }
+  kbd { background:#262d36; border:1px solid var(--line); border-radius:4px; padding:0 4px; font-size:11px; }
+  textarea { width:100%; background:#12161b; color:var(--fg); border:1px solid var(--line); border-radius:6px; }
+  #ov { cursor:crosshair; }
+  #classbar { display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; }
+  #classbar span { border:1px solid var(--line); border-radius:6px; padding:1px 6px; font-size:12px; cursor:pointer; }
+  #classbar span.on { border-color:#fff; background:#ffffff1a; }
+  .boxrow { display:flex; justify-content:space-between; align-items:center; border:1px dashed var(--line); border-radius:8px; padding:4px 10px; margin-bottom:6px; }
+  #checked { padding:2px 8px; border-radius:6px; font-size:12px; }
+  #checked.on { background:#14532d; color:#bbf7d0; }
+</style>
+</head>
+<body>
+<div id="stage"><img id="img" alt=""><svg id="ov"></svg></div>
+<aside>
+  <header>
+    <h1 id="title">PolarEye label review</h1>
+    <div class="mute" id="pos"></div>
+    <div class="mute"><kbd>A</kbd> accept · <kbd>R</kbd> reject · <kbd>F</kbd> flag · <kbd>↑↓</kbd> mask · <kbd>←→</kbd> image · <kbd>Shift+A</kbd> accept all</div>
+    <div class="mute" style="margin-top:4px"><b>Missed something?</b> Drag a box on the image. <kbd>1</kbd>–<kbd>8</kbd> class ·
+      <kbd>Backspace</kbd> undo box · <kbd>N</kbd> frame fully checked</div>
+    <div id="classbar"></div>
+    <div style="margin-top:6px"><span id="checked">not checked</span></div>
+  </header>
+  <div id="list"></div>
+  <div style="padding:0 10px 8px"><textarea id="note" rows="2" placeholder="note for this image (missed objects, wrong class...)"></textarea></div>
+  <footer>
+    <button id="prev">← Prev</button><button id="next">Next →</button>
+    <button id="save">Save review.json</button>
+    <span class="mute" id="stats"></span>
+  </footer>
+</aside>
+<div id="drop">Drop the review folder's <b>&nbsp;manifest.json&nbsp;</b> here, or open this page with ?m=manifest.json</div>
+<script>
+/* manifest.json: {"items":[{"id","image","source","masks":[{"id","cls","conf","polygon":[[x,y],...] (0..1)}]}]} */
+const COLORS = {snowbank:'#d97706', slush_patch:'#7c3aed', glossy_patch:'#0284c7', puddle_wet:'#38bdf8',
+  pothole_crack:'#9333ea', fallen_branch:'#ea580c', barrier:'#f97316', debris:'#fb923c', parked_vehicle:'#64748b',
+  blocked_crosswalk:'#e11d48', pedestrian:'#16a34a', vehicle:'#60a5fa',
+  pothole:'#9333ea', crack:'#a855f7', open_manhole:'#db2777', fallen_tree:'#ea580c', animal:'#84cc16'};
+/* hazard-model classes, in training order; number keys 1-8 pick the class for new boxes */
+const HAZ = ['pothole', 'crack', 'open_manhole', 'snowbank', 'fallen_tree', 'debris', 'barrier', 'animal'];
+let M = null, i = 0, sel = 0, cur = 3, drag = null, review = {}, storeKey = 'pe_review';
+const $ = id => document.getElementById(id);
+
+function persist() { localStorage.setItem(storeKey, JSON.stringify(review)); stats(); }
+function rv(item) { const r = review[item.id] ||= {masks:{}, note:''}; r.boxes ||= []; return r; }
+function stats() {
+  if (!M) return;
+  let n = 0, d = 0, b = 0, c = 0;
+  for (const it of M.items) {
+    for (const m of it.masks) { n++; if (review[it.id]?.masks[m.id]) d++; }
+    b += review[it.id]?.boxes?.length || 0; if (review[it.id]?.checked) c++;
+  }
+  $('stats').textContent = `${d}/${n} masks · ${b} boxes · ${c}/${M.items.length} frames checked`;
+}
+function classbar() {
+  $('classbar').innerHTML = HAZ.map((c, k) =>
+    `<span data-c="${k}" class="${k === cur ? 'on' : ''}" style="color:${COLORS[c]}">${k + 1} ${c}</span>`).join('');
+}
+$('classbar').onclick = e => { const c = e.target.dataset.c; if (c !== undefined) { cur = +c; classbar(); } };
+function boxSvg(b, dashed) {
+  const [x1, y1, x2, y2] = b.xyxy, c = COLORS[b.cls] || '#eab308';
+  return `<rect x="${x1}" y="${y1}" width="${x2 - x1}" height="${y2 - y1}" fill="${c}" fill-opacity=".12" stroke="${c}"
+    stroke-width="2.5" stroke-dasharray="${dashed ? '8 4' : ''}" vector-effect="non-scaling-stroke"/>`;
+}
+function norm(e) {
+  const r = $('ov').getBoundingClientRect();
+  return [Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), Math.min(1, Math.max(0, (e.clientY - r.top) / r.height))];
+}
+$('ov').onmousedown = e => { if (!M) return; drag = {a: norm(e), b: norm(e)}; e.preventDefault(); };
+window.onmousemove = e => {
+  if (!drag) return; drag.b = norm(e);
+  const [ax, ay] = drag.a, [bx, by] = drag.b;
+  $('ov').querySelector('#live')?.remove();
+  $('ov').insertAdjacentHTML('beforeend', `<g id="live">${boxSvg({cls: HAZ[cur], xyxy: [Math.min(ax, bx), Math.min(ay, by), Math.max(ax, bx), Math.max(ay, by)]}, true)}</g>`);
+};
+window.onmouseup = () => {
+  if (!drag) return;
+  const [ax, ay] = drag.a, [bx, by] = drag.b; drag = null;
+  const xyxy = [Math.min(ax, bx), Math.min(ay, by), Math.max(ax, bx), Math.max(ay, by)].map(v => +v.toFixed(4));
+  if (xyxy[2] - xyxy[0] > 0.01 && xyxy[3] - xyxy[1] > 0.01) { rv(M.items[i]).boxes.push({cls: HAZ[cur], xyxy}); persist(); }
+  render();
+};
+function render() {
+  const it = M.items[i], r = rv(it);
+  $('pos').textContent = `${i + 1} / ${M.items.length} · ${it.source || ''} · ${it.id}`;
+  $('note').value = r.note || '';
+  const img = $('img');
+  img.onload = () => {
+    const ov = $('ov'), b = img.getBoundingClientRect(), s = $('stage').getBoundingClientRect();
+    ov.setAttribute('viewBox', '0 0 1 1'); ov.setAttribute('preserveAspectRatio', 'none');
+    Object.assign(ov.style, {left: (b.left - s.left) + 'px', top: (b.top - s.top) + 'px', width: b.width + 'px', height: b.height + 'px'});
+    ov.innerHTML = it.masks.map((m, k) => {
+      const v = r.masks[m.id], c = COLORS[m.cls] || '#eab308';
+      const pts = m.polygon.map(p => p.join(',')).join(' ');
+      return `<polygon points="${pts}" fill="${c}" fill-opacity="${k === sel ? .45 : .22}" stroke="${v === 'reject' ? '#ef4444' : c}"
+        stroke-width="${k === sel ? .004 : .002}" stroke-dasharray="${v === 'reject' ? '.01' : ''}"/>`;
+    }).join('') + r.boxes.map(b => boxSvg(b, true)).join('');
+  };
+  if (img.getAttribute('src') !== it.image) img.src = it.image; else img.onload();
+  $('list').innerHTML = (it.masks.map((m, k) => `
+    <div class="item ${k === sel ? 'sel' : ''}" data-k="${k}" data-v="${r.masks[m.id] || ''}">
+      <div class="row"><b style="color:${COLORS[m.cls] || '#eab308'}">${m.cls}</b><span class="mute">${(m.conf ?? 0).toFixed(2)}</span></div>
+      <div class="btns"><button data-a="accept">Accept</button><button data-a="reject">Reject</button><button data-a="flag">Flag</button></div>
+    </div>`).join('') || '<div class="mute" style="padding:8px">No model masks on this frame.</div>')
+    + r.boxes.map((b, k) => `<div class="boxrow"><span><b style="color:${COLORS[b.cls]}">${b.cls}</b> <span class="mute">your box</span></span>
+        <button data-del="${k}">✕</button></div>`).join('');
+  $('checked').textContent = r.checked ? '✓ fully checked' : 'not checked (N)';
+  $('checked').className = r.checked ? 'on' : '';
+  classbar();
+  stats();
+}
+function decide(a, k = sel) {
+  const it = M.items[i]; if (!it.masks[k]) return;
+  rv(it).masks[it.masks[k].id] = a; persist();
+  if (k === sel && sel < it.masks.length - 1) sel++;
+  render();
+}
+function go(d) { i = Math.max(0, Math.min(M.items.length - 1, i + d)); sel = 0; render(); }
+
+$('list').onclick = e => {
+  if (e.target.dataset.del !== undefined) { rv(M.items[i]).boxes.splice(+e.target.dataset.del, 1); persist(); render(); return; }
+  const el = e.target.closest('.item'); if (!el) return;
+  const k = +el.dataset.k;
+  if (e.target.dataset.a) decide(e.target.dataset.a, k); else { sel = k; render(); }
+};
+$('note').oninput = e => { rv(M.items[i]).note = e.target.value; persist(); };
+$('prev').onclick = () => go(-1); $('next').onclick = () => go(1);
+$('save').onclick = () => {
+  const blob = new Blob([JSON.stringify({manifest: M.name || 'manifest.json', saved: new Date().toISOString(), review}, null, 1)], {type: 'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'review.json'; a.click();
+};
+document.onkeydown = e => {
+  if (!M || e.target.tagName === 'TEXTAREA') return;
+  const k = e.key.toLowerCase();
+  if (k === 'a' && e.shiftKey) { M.items[i].masks.forEach((_, j) => decide('accept', j)); return; }
+  if (/^[1-8]$/.test(e.key)) { cur = +e.key - 1; classbar(); return; }
+  if (e.key === 'Backspace') { rv(M.items[i]).boxes.pop(); persist(); render(); e.preventDefault(); return; }
+  if (k === 'n') { const r = rv(M.items[i]); r.checked = !r.checked; persist(); if (r.checked) go(1); else render(); return; }
+  if (k === 'a') decide('accept'); else if (k === 'r') decide('reject'); else if (k === 'f') decide('flag');
+  else if (e.key === 'ArrowRight') go(1); else if (e.key === 'ArrowLeft') go(-1);
+  else if (e.key === 'ArrowDown') { sel = Math.min(sel + 1, M.items[i].masks.length - 1); render(); }
+  else if (e.key === 'ArrowUp') { sel = Math.max(sel - 1, 0); render(); }
+};
+function load(m, name) {
+  M = m; M.name = name; $('drop').classList.add('hidden'); i = 0; sel = 0;
+  // one saved review per manifest, so round 2 doesn't mix with round 1 (round 1 kept its old key)
+  storeKey = m.round ? `pe_review:${m.round}` : 'pe_review';
+  review = JSON.parse(localStorage.getItem(storeKey) || '{}');
+  for (const it of M.items) it.masks ||= [];
+  render();
+}
+const q = new URLSearchParams(location.search).get('m');
+if (q) fetch(q).then(r => r.json()).then(m => load(m, q));
+document.ondragover = e => e.preventDefault();
+document.ondrop = async e => { e.preventDefault(); const f = e.dataTransfer.files[0]; load(JSON.parse(await f.text()), f.name); };
+window.onresize = () => M && render();
+</script>
+</body>
+</html>

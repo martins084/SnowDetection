@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Runtime output: demo databases, renders, logs
+out/
+*.db
+*.db-shm
+*.db-wal
+*.log
+
+# Trained weights are large (~460 MB); see models/README.md for how to get them
+models/**/*.onnx
+models/**/*.pt
+models/**/*.onnx.data
+
+# Pitch deck, videos and render work
+pitch/
+
+# Local tooling / agent settings
+.claude/
+.agents/
+
+# Not redistributable
+# extracted from the login-only Hagberg contractor GIS
+data/hagberg_sidewalks_seed.json
+# research-licensed dataset photos
+training/review/round2/images/
+# Skoltech winter-roads dataset frames (research-only licence)
+data/ev_frames/

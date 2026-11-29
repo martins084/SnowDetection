@@ -1,0 +1,51 @@
+{
+ "model": "convnextv2_tiny.fcmae_ft_in22k_in1k",
+ "img": 224,
+ "temperature": 0.7651095986366272,
+ "friction": [
+  "dry",
+  "wet",
+  "water",
+  "fresh_snow",
+  "melted_snow",
+  "ice"
+ ],
+ "material": [
+  "asphalt",
+  "concrete",
+  "mud",
+  "gravel",
+  "none"
+ ],
+ "unevenness": [
+  "smooth",
+  "slight",
+  "severe",
+  "none"
+ ],
+ "friction_to_engine": {
+  "dry": "dry",
+  "wet": "wet",
+  "water": "wet",
+  "fresh_snow": "snow",
+  "melted_snow": "slush",
+  "ice": "glossy_ice_risk"
+ },
+ "engine_keys": [
+  "dry",
+  "wet",
+  "slush",
+  "snow",
+  "glossy_ice_risk"
+ ],
+ "mean": [
+  0.485,
+  0.456,
+  0.406
+ ],
+ "std": [
+  0.229,
+  0.224,
+  0.225
+ ]
+}

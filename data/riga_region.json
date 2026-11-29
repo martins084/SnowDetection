@@ -1,0 +1,14 @@
+[
+  {"id": "r_centrs", "name": "Centrs / Vecrīga", "lat": 56.9496, "lon": 24.1052, "kind": "bridge", "foot_traffic": 1.0, "incidents": 6},
+  {"id": "r_agenskalns", "name": "Āgenskalns / Pārdaugava", "lat": 56.9375, "lon": 24.0720, "kind": "sidewalk", "shaded": true, "foot_traffic": 0.8, "incidents": 4},
+  {"id": "r_imanta", "name": "Imanta / Zolitūde", "lat": 56.9565, "lon": 24.0150, "kind": "bus_stop", "foot_traffic": 0.85, "incidents": 3},
+  {"id": "r_bolderaja", "name": "Bolderāja / Daugavgrīva", "lat": 57.0320, "lon": 24.0480, "kind": "bridge", "slope": true, "foot_traffic": 0.55, "incidents": 3},
+  {"id": "r_vecmilgravis", "name": "Vecmīlgrāvis / Sarkandaugava", "lat": 57.0285, "lon": 24.1130, "kind": "bridge", "shaded": true, "foot_traffic": 0.65, "incidents": 4},
+  {"id": "r_mezaparks", "name": "Mežaparks / Čiekurkalns", "lat": 56.9960, "lon": 24.1610, "kind": "sidewalk", "shaded": true, "foot_traffic": 0.6, "incidents": 2},
+  {"id": "r_jugla", "name": "Jugla / Teika", "lat": 56.9820, "lon": 24.2420, "kind": "bus_stop", "shaded": true, "foot_traffic": 0.8, "incidents": 4},
+  {"id": "r_purvciems", "name": "Purvciems / Dārzciems", "lat": 56.9560, "lon": 24.1920, "kind": "crossing", "foot_traffic": 0.85, "incidents": 3},
+  {"id": "r_plavnieki", "name": "Pļavnieki / Dreiliņi", "lat": 56.9390, "lon": 24.2180, "kind": "bus_stop", "foot_traffic": 0.8, "incidents": 3},
+  {"id": "r_kengarags", "name": "Ķengarags / Krasta", "lat": 56.9060, "lon": 24.1860, "kind": "bridge", "slope": true, "foot_traffic": 0.75, "incidents": 5},
+  {"id": "r_ziepniekkalns", "name": "Ziepniekkalns / Torņakalns", "lat": 56.9080, "lon": 24.0920, "kind": "school_route", "shaded": true, "foot_traffic": 0.75, "incidents": 3},
+  {"id": "r_brivibas", "name": "Brīvības / Grīziņkalns", "lat": 56.9598, "lon": 24.1292, "kind": "bus_stop", "foot_traffic": 0.9, "incidents": 4}
+]

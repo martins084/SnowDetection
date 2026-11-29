@@ -1,0 +1,17 @@
+{
+ "names": {
+  "0": "pothole",
+  "1": "crack",
+  "2": "open_manhole",
+  "3": "snowbank",
+  "4": "fallen_tree",
+  "5": "debris",
+  "6": "barrier",
+  "7": "animal"
+ },
+ "imgsz": 800,
+ "use_classes": [
+  "snowbank"
+ ],
+ "note": "round 2: used only for snowbank (benchmark recall 74->95%); round-1 model keeps the other classes"
+}
